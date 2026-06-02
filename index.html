@@ -197,19 +197,16 @@
     .about-img-placeholder {
       width: 100%;
       aspect-ratio: 4/5;
-      background: linear-gradient(145deg, var(--navy2) 0%, var(--navy) 100%);
       border-radius: 12px;
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.6);
-      font-size: 5rem;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
     }
-    .about-img-placeholder p {
-      font-size: 0.85rem;
-      margin-top: 1rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.4);
+    .about-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
     }
     .about-gold-bar {
       position: absolute;
@@ -534,7 +531,7 @@
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .about-inner { grid-template-columns: 1fr; gap: 3rem; }
-      .about-image-wrap { display: none; }
+      .about-image-wrap { display: block; }
       .results-grid { grid-template-columns: repeat(2, 1fr); }
       .subjects-grid { grid-template-columns: repeat(2, 1fr); }
       .pillars { grid-template-columns: 1fr; gap: 1.5rem; }
@@ -606,8 +603,7 @@
   <div class="about-inner">
     <div class="about-image-wrap">
       <div class="about-img-placeholder">
-        🎓
-        <p>Photo Placeholder</p>
+        <img src="mukul-tewari.png" alt="Mukul Tewari — Mathematics Educator" />
       </div>
       <div class="about-gold-bar"></div>
     </div>
