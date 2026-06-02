@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mukul Tewari — Mathematics Educator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0d1b2a;
+      --navy2:  #1b2e45;
+      --gold:   #c9933a;
+      --gold2:  #e8b24a;
+      --cream:  #faf8f4;
+      --text:   #1a1a2e;
+      --muted:  #5a6a7e;
+      --light:  #eef2f7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,147,58,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold2);
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.82);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold2); }
+    .nav-cta {
+      background: var(--gold);
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--gold2) !important; color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #1a3050 100%);
+      display: flex; align-items: center;
+      padding: 120px 6% 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -100px; right: -100px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,147,58,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '∑ π ∫ √ ∞';
+      position: absolute; bottom: 40px; right: 6%;
+      font-size: 4rem;
+      color: rgba(201,147,58,0.08);
+      letter-spacing: 2rem;
+      font-weight: 900;
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,147,58,0.15);
+      border: 1px solid rgba(201,147,58,0.4);
+      color: var(--gold2);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 1.5rem;
+    }
+    .hero-content { max-width: 680px; }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.5rem;
+    }
+    .hero-content h1 span { color: var(--gold2); }
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin: 1.2rem 0 2.5rem;
+      font-weight: 300;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 5px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold2); color: var(--navy); transform: translateY(-1px); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.35);
+      color: rgba(255,255,255,0.85);
+      padding: 13px 32px;
+      border-radius: 5px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold2); color: var(--gold2); }
+
+    /* ── STATS STRIP ── */
+    #stats {
+      background: var(--gold);
+      padding: 42px 6%;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: rgba(13,27,42,0.7);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 6px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 100px 6%;
+      background: var(--cream);
+    }
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-img-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--navy2) 0%, var(--navy) 100%);
+      border-radius: 12px;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      color: rgba(255,255,255,0.6);
+      font-size: 5rem;
+    }
+    .about-img-placeholder p {
+      font-size: 0.85rem;
+      margin-top: 1rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .about-gold-bar {
+      position: absolute;
+      bottom: -20px; left: -20px;
+      width: 120px; height: 8px;
+      background: var(--gold);
+      border-radius: 4px;
+    }
+    .section-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .about-highlights {
+      display: flex; flex-direction: column; gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+    .highlight-item {
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .highlight-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .highlight-item span { color: var(--text); font-size: 0.95rem; }
+
+    /* ── RESULTS ── */
+    #results {
+      padding: 100px 6%;
+      background: var(--navy);
+    }
+    .results-header { text-align: center; margin-bottom: 4rem; }
+    .results-header .section-tag { color: var(--gold2); }
+    .results-header .section-title { color: #fff; }
+    .results-header p { color: rgba(255,255,255,0.55); max-width: 560px; margin: 0 auto; }
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .result-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,147,58,0.18);
+      border-radius: 10px;
+      padding: 2rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .result-card:hover {
+      border-color: rgba(201,147,58,0.5);
+      background: rgba(255,255,255,0.07);
+    }
+    .result-card .score {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--gold2);
+      font-weight: 900;
+    }
+    .result-card .student-name {
+      font-weight: 600;
+      color: #fff;
+      font-size: 1rem;
+      margin: 0.5rem 0 0.3rem;
+    }
+    .result-card .student-detail {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.3px;
+    }
+    .results-note {
+      text-align: center;
+      margin-top: 3rem;
+      color: rgba(255,255,255,0.35);
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+
+    /* ── SUBJECTS ── */
+    #subjects {
+      padding: 100px 6%;
+      background: #fff;
+    }
+    .subjects-header { text-align: center; margin-bottom: 4rem; }
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .subject-card {
+      border: 1.5px solid var(--light);
+      border-radius: 10px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+      cursor: default;
+    }
+    .subject-card:hover {
+      border-color: var(--gold);
+      box-shadow: 0 8px 32px rgba(201,147,58,0.12);
+      transform: translateY(-4px);
+    }
+    .subject-icon {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+    }
+    .subject-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .subject-card p {
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .subject-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      background: rgba(201,147,58,0.1);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── APPROACH ── */
+    #approach {
+      padding: 100px 6%;
+      background: var(--cream);
+    }
+    .approach-inner { max-width: 1100px; margin: 0 auto; }
+    .approach-header { text-align: center; margin-bottom: 4rem; }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+    .pillar {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    .pillar-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: rgba(201,147,58,0.2);
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .pillar h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 0.8rem;
+    }
+    .pillar p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 100px 6%;
+      background: var(--navy2);
+    }
+    .test-header { text-align: center; margin-bottom: 4rem; }
+    .test-header .section-tag { color: var(--gold2); }
+    .test-header .section-title { color: #fff; }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .test-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 2rem;
+    }
+    .test-stars { color: var(--gold2); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .test-quote {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.93rem;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .test-author strong {
+      color: #fff;
+      font-size: 0.9rem;
+      display: block;
+    }
+    .test-author span {
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 100px 6%;
+      background: #fff;
+    }
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info .section-title { margin-bottom: 1rem; }
+    .contact-info p { color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-detail {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .contact-detail-icon {
+      width: 40px; height: 40px;
+      background: rgba(201,147,58,0.1);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-detail span {
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.3px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 12px 16px;
+      border: 1.5px solid var(--light);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--gold); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      background: var(--navy);
+      color: #fff;
+      padding: 14px 32px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-submit:hover { background: var(--gold); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 32px 6%;
+      font-size: 0.85rem;
+    }
+    footer span { color: var(--gold2); }
+
+    /* ── DIVIDER ── */
+    .gold-divider {
+      width: 60px; height: 4px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin: 1rem auto 0;
+    }
+    .gold-divider-left { margin: 1rem 0 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-wrap { display: none; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .subjects-grid { grid-template-columns: repeat(2, 1fr); }
+      .pillars { grid-template-columns: 1fr; gap: 1.5rem; }
+      .test-grid { grid-template-columns: 1fr; }
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 540px) {
+      .results-grid { grid-template-columns: 1fr; }
+      .subjects-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Mukul Tewari</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#subjects">Subjects</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">25+ Years of Excellence in Mathematics</div>
+    <h1>Where Every Student<br>Masters <span>Mathematics</span></h1>
+    <p class="hero-subtitle">
+      Transforming fear of numbers into confidence and mastery. Trusted by hundreds of students — from school boards to IIT-JEE — under the guidance of Mr. Mukul Tewari.
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Enquire Now</a>
+      <a href="#results" class="btn-outline">See Student Results</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-number">25+</div>
+      <div class="stat-label">Years Teaching</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">500+</div>
+      <div class="stat-label">Students Guided</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100s</div>
+      <div class="stat-label">Perfect Scores</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">IIT</div>
+      <div class="stat-label">Selections & Beyond</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-image-wrap">
+      <div class="about-img-placeholder">
+        🎓
+        <p>Photo Placeholder</p>
+      </div>
+      <div class="about-gold-bar"></div>
+    </div>
+    <div class="about-text">
+      <p class="section-tag">About Mukul Tewari</p>
+      <h2 class="section-title">A Teacher Who Makes Mathematics Click</h2>
+      <div class="gold-divider gold-divider-left" style="margin-bottom:1.8rem;"></div>
+      <p>
+        With over 25 years of dedicated teaching experience, Mukul Tewari has become one of the most trusted names in mathematics education. His students don't just pass — they top. Across CBSE board exams, competitive entrance tests, and beyond, his teaching has consistently produced extraordinary results.
+      </p>
+      <p>
+        Mr. Tewari's approach is built on one belief: every student can master mathematics when taught with clarity, patience, and the right strategy. He tailors his methods to each student's learning style, ensuring no one is left behind.
+      </p>
+      <div class="about-highlights">
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <span>Specialist in CBSE & ICSE Mathematics, Classes 6 through 12</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <span>Deep expertise in IIT-JEE Mains & Advanced preparation</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <span>Mentored students who went on to premier IITs and universities</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <span>Builds strong conceptual foundations — not just exam shortcuts</span>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-dot"></div>
+          <span>Known for patience, accessibility, and transforming weak students</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+  <div class="results-header">
+    <p class="section-tag">Student Achievements</p>
+    <h2 class="section-title">Results That Speak for Themselves</h2>
+    <div class="gold-divider" style="margin-bottom:1rem;"></div>
+    <p>A proud tradition of students scoring perfect marks, acing board exams, and cracking competitive entrances.</p>
+  </div>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="score">100/100</div>
+      <div class="student-name">Ananya Sharma</div>
+      <div class="student-detail">CBSE Board · Class 12 Mathematics · 2024</div>
+    </div>
+    <div class="result-card">
+      <div class="score">100/100</div>
+      <div class="student-name">Rohan Mehta</div>
+      <div class="student-detail">CBSE Board · Class 10 Mathematics · 2024</div>
+    </div>
+    <div class="result-card">
+      <div class="score">IIT Delhi</div>
+      <div class="student-name">Priya Kapoor</div>
+      <div class="student-detail">JEE Advanced Qualifier · Engineering · 2023</div>
+    </div>
+    <div class="result-card">
+      <div class="score">99/100</div>
+      <div class="student-name">Arjun Verma</div>
+      <div class="student-detail">CBSE Board · Class 12 Mathematics · 2023</div>
+    </div>
+    <div class="result-card">
+      <div class="score">IIT Bombay</div>
+      <div class="student-name">Sneha Gupta</div>
+      <div class="student-detail">JEE Advanced Qualifier · CSE · 2022</div>
+    </div>
+    <div class="result-card">
+      <div class="score">100/100</div>
+      <div class="student-name">Karan Joshi</div>
+      <div class="student-detail">CBSE Board · Class 12 Mathematics · 2022</div>
+    </div>
+  </div>
+  <p class="results-note">* Names used with student permission. Countless more results across 25+ years of teaching.</p>
+</section>
+
+<!-- SUBJECTS -->
+<section id="subjects">
+  <div class="subjects-header">
+    <p class="section-tag">What I Teach</p>
+    <h2 class="section-title">Subjects & Programmes</h2>
+    <div class="gold-divider" style="margin-bottom:1rem;"></div>
+    <p style="color:var(--muted); max-width:520px; margin:0 auto;">Comprehensive maths coaching across school levels and competitive examinations.</p>
+  </div>
+  <div class="subjects-grid">
+    <div class="subject-card">
+      <div class="subject-icon">📐</div>
+      <h3>Foundation Maths</h3>
+      <p>Classes 6–8. Building strong number sense, arithmetic, algebra, and geometry fundamentals.</p>
+      <span class="subject-tag">Classes 6–8</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">📊</div>
+      <h3>Secondary Maths</h3>
+      <p>Classes 9–10 CBSE & ICSE. Board exam-focused preparation with concept depth and PYQ practice.</p>
+      <span class="subject-tag">Classes 9–10</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">∫</div>
+      <h3>Senior Secondary</h3>
+      <p>Classes 11–12 Maths. Calculus, Vectors, Statistics, and full CBSE/ISC syllabus mastery.</p>
+      <span class="subject-tag">Classes 11–12</span>
+    </div>
+    <div class="subject-card">
+      <div class="subject-icon">🏆</div>
+      <h3>IIT-JEE Coaching</h3>
+      <p>Maths for JEE Mains & Advanced. Algebra, Coordinate Geometry, Calculus, and more — at exam depth.</p>
+      <span class="subject-tag">Competitive</span>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="approach-inner">
+    <div class="approach-header">
+      <p class="section-tag">Teaching Philosophy</p>
+      <h2 class="section-title">The Three Pillars of My Method</h2>
+      <div class="gold-divider" style="margin-bottom:1rem;"></div>
+      <p style="color:var(--muted); max-width:520px; margin:0 auto;">A time-tested approach refined over 25 years of classroom and one-on-one teaching.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-number">01</div>
+        <h3>Conceptual Clarity</h3>
+        <p>Before any formula or shortcut, students understand the "why." A strong conceptual foundation means they can solve any problem — not just the ones they've seen before.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">02</div>
+        <h3>Problem-Solving Mindset</h3>
+        <p>Mathematics is about thinking, not memorising. Students are trained to break down unfamiliar problems, spot patterns, and approach challenges with confidence.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-number">03</div>
+        <h3>Exam Strategy</h3>
+        <p>Knowing the subject is half the battle. Students also learn time management, paper-reading strategy, and how to maximise marks — especially under pressure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="test-header">
+    <p class="section-tag">What Students & Parents Say</p>
+    <h2 class="section-title">Words from Those We've Helped</h2>
+    <div class="gold-divider" style="margin-bottom:0;"></div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"I used to dread maths. After just three months with Sir, I scored 98 in my board exam. He has a gift for making even the hardest topics feel simple and achievable."</p>
+      <div class="test-author">
+        <strong>Neha Singhania</strong>
+        <span>Class 12 CBSE · 2024</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"My son's JEE Maths score went from 40 to 92 percentile in 8 months. Mukul Sir doesn't just teach — he builds a student's entire mathematical thinking from the ground up."</p>
+      <div class="test-author">
+        <strong>Suresh Malhotra</strong>
+        <span>Parent · JEE 2023</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Sir is incredibly patient and never makes you feel bad for not knowing something. His notes, problem sets, and revision sessions are world-class. Scored 100 in Class 10 boards."</p>
+      <div class="test-author">
+        <strong>Ishita Chaudhary</strong>
+        <span>Class 10 CBSE · 2024</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Mukul Sir taught me that maths isn't about formulas — it's about patterns. That shift in mindset got me into IIT Delhi. I owe a lot of my success to him."</p>
+      <div class="test-author">
+        <strong>Aditya Rastogi</strong>
+        <span>IIT Delhi · CSE · 2022</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Even as a working parent, I could see my daughter's confidence grow every week. Sir gives detailed feedback and is always available to clear doubts. Highly recommended."</p>
+      <div class="test-author">
+        <strong>Kavita Bhatia</strong>
+        <span>Parent · Class 9 Student · 2024</span>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"I'd tried multiple tutors before finding Mukul Sir. Within weeks I could feel the difference. He identifies your exact weak points and fixes them systematically. Game changer."</p>
+      <div class="test-author">
+        <strong>Rahul Khanna</strong>
+        <span>Class 12 CBSE · 2023</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p class="section-tag">Get in Touch</p>
+      <h2 class="section-title">Start Your Child's<br>Maths Journey</h2>
+      <div class="gold-divider gold-divider-left" style="margin-bottom:1.5rem;"></div>
+      <p>
+        Whether your child needs to build fundamentals, prepare for board exams, or crack competitive entrances — reach out and let's discuss how we can help.
+      </p>
+      <div class="contact-details">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <span>+91 99716 10857</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉️</div>
+          <span>mukultewarimaths@gmail.com</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <span>Delhi NCR · Also available online</span>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <span>Mon–Sat, 8 AM – 8 PM</span>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student Name</label>
+          <input type="text" placeholder="Full name" required />
+        </div>
+        <div class="form-group">
+          <label>Class / Grade</label>
+          <select>
+            <option value="">Select class</option>
+            <option>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+            <option>JEE / Competitive</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent's Name</label>
+          <input type="text" placeholder="Parent / Guardian name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com" />
+      </div>
+      <div class="form-group">
+        <label>Tell us about your needs</label>
+        <textarea placeholder="What areas does your child need help with? Any specific goals or upcoming exams?"></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Enquiry →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Mukul Tewari</span> · Mathematics Educator · Delhi NCR &amp; Online</p>
+  <p style="margin-top:8px;">25+ years · 500+ students · Countless 100s</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const f = e.target;
+    const studentName = f.querySelector('input[placeholder="Full name"]').value;
+    const cls        = f.querySelector('select').value;
+    const parentName = f.querySelector('input[placeholder="Parent / Guardian name"]').value;
+    const phone      = f.querySelector('input[type="tel"]').value;
+    const email      = f.querySelector('input[type="email"]').value;
+    const message    = f.querySelector('textarea').value;
+
+    const lines = [
+      '📚 *New Enquiry — Mukul Tewari Maths*',
+      '',
+      `👤 *Student:* ${studentName}`,
+      `🎓 *Class:* ${cls || 'Not specified'}`,
+      `👨‍👩‍👦 *Parent:* ${parentName}`,
+      `📞 *Phone:* ${phone}`,
+      email ? `✉️ *Email:* ${email}` : null,
+      message ? `💬 *Message:* ${message}` : null,
+    ].filter(l => l !== null).join('\n');
+
+    const waUrl = `https://wa.me/919971610857?text=${encodeURIComponent(lines)}`;
+    window.open(waUrl, '_blank');
+    f.reset();
+  }
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.result-card, .subject-card, .pillar, .test-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
